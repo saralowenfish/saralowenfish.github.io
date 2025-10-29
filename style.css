@@ -1,0 +1,208 @@
+/* ============ THEME & BASICS ============ */
+:root {
+    --purple: #d9a5e6;
+    /* the purple bar color */
+    --ink: #111827;
+    /* near-black text */
+    --muted: #374151;
+    /* body text */
+    --paper: #ffffff;
+    /* card background */
+    --page: #f6f7fb;
+    /* page background */
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .06);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    /* space around the page content (req) */
+    font-family: Georgia, serif;
+    /* serif font + fallback (req) */
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--page);
+    /* page bg color (req) */
+}
+
+/* ============ ACCESSIBILITY SKIP LINK ============ */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.skip-link:focus {
+    position: static;
+    left: auto;
+    width: auto;
+    height: auto;
+    padding: .5rem .75rem;
+    margin-bottom: .5rem;
+    background: #fde68a;
+    /* visible when tabbed */
+    border-radius: .5rem;
+    outline: 2px solid #000;
+}
+
+/* ============ NAV ============ */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    /* styling change (req) */
+    padding: 6px 10px;
+    border-radius: 10px;
+    outline-offset: 2px;
+}
+
+nav a:focus,
+nav a:hover {
+    outline: 2px solid currentColor;
+}
+
+/* ============ CARD LAYOUT (matches screenshot) ============ */
+/* We style <main> as the “card” so you don’t need extra HTML. */
+main {
+    max-width: 1100px;
+    margin: 48px auto;
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* left image area + right text */
+    gap: 32px;
+    padding: 32px;
+}
+
+/* Purple “name bar” like the screenshot */
+main>h1 {
+    grid-column: 1 / -1;
+    /* span both columns */
+    margin: 0;
+    padding: 20px 24px;
+    background: var(--purple);
+    border-radius: 12px;
+    font-size: 2.5rem;
+    /* styling change (req) */
+}
+
+/* Left column portrait block (your figure/image) */
+figure {
+    grid-column: 1;
+    /* left column */
+    margin: 0;
+    /* remove default spacing */
+    border-radius: 12px;
+    overflow: hidden;
+    /* rounded image corners */
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+figcaption {
+    padding: 8px 10px;
+    font-size: .95rem;
+    color: var(--muted);
+}
+
+/* Right column content (headings, paragraphs, lists) */
+h2,
+p,
+ul,
+dl,
+a[href^="http"] {
+    grid-column: 2;
+    /* right column */
+}
+
+p {
+    color: var(--muted);
+    /* styling change (req) */
+    font-size: 1.125rem;
+    /* styling change (req) */
+    margin: 0 0 16px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    /* styling change (req) */
+    margin: 8px 0 8px;
+}
+
+/* Lists */
+ul {
+    padding-left: 1.2rem;
+    margin: 0 0 16px;
+}
+
+dl {
+    margin: 0 0 16px;
+}
+
+dt {
+    font-weight: 700;
+}
+
+dd {
+    margin: 0 0 8px 0;
+}
+
+/* External link in text */
+a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ============ IMAGES (general) ============ */
+img {
+    max-width: 100%;
+    height: auto;
+    border: 0;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+        /* stack to a single column */
+    }
+
+    /* When stacked, everything follows natural order */
+    h2,
+    p,
+    ul,
+    dl,
+    a[href^="http"] {
+        grid-column: 1;
+    }
+}
